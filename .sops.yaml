@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: \.enc\.(env|yaml|json)$
+    age: age1m6u27emyq8tcpjn7zxznacqtpshsqrmlg3a7v2seazfzra6t9feqt69rr7

@@ -1,0 +1,14 @@
+# plaintext secrets: never
+*.env
+!*.enc.env
+!*.env.example
+*.tfvars
+!*.tfvars.example
+keys.txt
+# tofu
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.bak
+*.tfplan
