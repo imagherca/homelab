@@ -1,4 +1,4 @@
-# Authentik VM — SSO for internal apps (auth.shomuz.com)
+# Authentik VM - SSO for internal apps (auth.shomuz.com)
 resource "proxmox_virtual_environment_vm" "auth" {
   provider  = proxmox.pved
   name      = "auth"
@@ -6,11 +6,11 @@ resource "proxmox_virtual_environment_vm" "auth" {
   vm_id     = 117
   tags      = ["tofu", "auth", "srv"]
 
-  on_boot = true # start automatically when pved0 boots
+  on_boot = true
   started = true
 
   clone {
-    vm_id = local.template_id # debian13-cloudinit (defined in vm.tf)
+    vm_id = local.template_id # deb-13-cloud-template, looked up in locals.tf
     full  = true
   }
 

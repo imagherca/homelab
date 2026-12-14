@@ -1,4 +1,4 @@
-# Forgejo VM — git.shomuz.com
+# Forgejo VM - git.shomuz.com
 resource "proxmox_virtual_environment_vm" "forgejo" {
   provider  = proxmox.pved
   name      = "forgejo"
