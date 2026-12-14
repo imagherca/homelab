@@ -1,0 +1,6 @@
+nginx_sites_enabled:
+  - auth.shomuz.com
+  - git.shomuz.com
+  - s3.shomuz.com
+  - s3-api.shomuz.com
+  - pdf.shomuz.com

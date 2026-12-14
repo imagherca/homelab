@@ -1,0 +1,4 @@
+- name: Deploy nginx config on the internal proxy
+  hosts: proxies
+  roles:
+    - nginx_sites

@@ -7,3 +7,6 @@ all:
         auth:    { ansible_host: 192.168.20.117 }
         forgejo: { ansible_host: 192.168.20.118 }
         apps:    { ansible_host: 192.168.20.119 }
+    proxies:
+      hosts:
+        nginx-int: { ansible_host: 192.168.20.15, ansible_user: root }

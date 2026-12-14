@@ -1,0 +1,22 @@
+- name: Copy snippets and conf.d
+  ansible.builtin.copy:
+    src: "{{ nginx_sites_src }}/{{ item }}/"
+    dest: "/etc/nginx/{{ item }}/"
+    mode: "0644"
+  loop: [snippets, conf.d]
+  notify: Nginx config changed
+
+- name: Copy vhosts
+  ansible.builtin.copy:
+    src: "{{ nginx_sites_src }}/sites-available/"
+    dest: /etc/nginx/sites-available/
+    mode: "0644"
+  notify: Nginx config changed
+
+- name: Enable vhosts
+  ansible.builtin.file:
+    src: "/etc/nginx/sites-available/{{ item }}"
+    dest: "/etc/nginx/sites-enabled/{{ item }}"
+    state: link
+  loop: "{{ nginx_sites_enabled }}"
+  notify: Nginx config changed

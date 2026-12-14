@@ -1,0 +1,2 @@
+nginx_sites_src: "{{ playbook_dir }}/../nginx/{{ inventory_hostname }}"
+nginx_sites_enabled: []
