@@ -1,0 +1,23 @@
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:3.6.1
+    container_name: stirling
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./trainingData:/usr/share/tessdata
+      - ./extraConfigs:/configs
+      - ./logs:/logs
+    environment:
+      SECURITY_ENABLELOGIN: "true"
+      SECURITY_LOGINMETHOD: "all"
+      SECURITY_OAUTH2_ENABLED: "true"
+      SECURITY_OAUTH2_ISSUER: "https://auth.shomuz.com/application/o/stirling/"
+      SECURITY_OAUTH2_CLIENTID: "${STIRLING_OIDC_CLIENT_ID}"
+      SECURITY_OAUTH2_CLIENTSECRET: "${STIRLING_OIDC_CLIENT_SECRET}"
+      SECURITY_OAUTH2_SCOPES: "openid, profile, email"
+      SECURITY_OAUTH2_USEASUSERNAME: "email"
+      SECURITY_OAUTH2_PROVIDER: "authentik"
+      SECURITY_OAUTH2_AUTOCREATEUSER: "true"
+      SECURITY_OAUTH2_REDIRECTBASEURL: "https://pdf.shomuz.com"
