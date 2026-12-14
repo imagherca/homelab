@@ -1,0 +1,16 @@
+- name: First playbook
+  hosts: docker_hosts
+  become: true
+  tasks:
+    - name: Make sure htop is installed
+      ansible.builtin.apt:
+        name: htop
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Write a marker file
+      ansible.builtin.copy:
+        dest: /etc/managed-by-ansible
+        content: "This host is managed from the homelab repo.\n"
+        mode: "0644"

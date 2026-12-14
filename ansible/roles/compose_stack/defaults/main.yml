@@ -1,0 +1,4 @@
+compose_stack_name: ""
+compose_stack_dir: "/opt/{{ compose_stack_name }}"
+compose_stack_src: "{{ playbook_dir }}/../stacks/{{ compose_stack_name }}"
+compose_stack_env_file: "{{ compose_stack_src }}/{{ compose_stack_name }}.enc.env"

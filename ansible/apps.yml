@@ -1,0 +1,6 @@
+- name: Deploy stacks on the apps VM
+  hosts: apps
+  roles:
+    - role: compose_stack
+      vars:
+        compose_stack_name: stirling

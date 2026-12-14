@@ -1,0 +1,36 @@
+- name: Create stack directory
+  ansible.builtin.file:
+    path: "{{ compose_stack_dir }}"
+    state: directory
+    owner: iuma
+    group: iuma
+    mode: "0755"
+  become: true
+
+- name: Copy compose file
+  ansible.builtin.copy:
+    src: "{{ compose_stack_src }}/compose.yml"
+    dest: "{{ compose_stack_dir }}/compose.yml"
+    mode: "0644"
+  notify: Apply stack
+
+- name: Check for an encrypted env file
+  ansible.builtin.stat:
+    path: "{{ compose_stack_env_file }}"
+  delegate_to: localhost
+  become: false
+  register: env_enc
+
+- name: Write .env from SOPS
+  ansible.builtin.copy:
+    content: "{{ lookup('community.sops.sops', compose_stack_env_file) }}\n"
+    dest: "{{ compose_stack_dir }}/.env"
+    mode: "0600"
+  when: env_enc.stat.exists
+  no_log: true
+  notify: Apply stack
+
+- name: Make sure the stack is running
+  community.docker.docker_compose_v2:
+    project_src: "{{ compose_stack_dir }}"
+    state: present
