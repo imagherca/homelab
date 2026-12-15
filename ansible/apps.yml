@@ -1,6 +1,22 @@
-- name: Deploy stacks on the apps VM
+- name: Deploy stirling
   hosts: apps
   roles:
     - role: compose_stack
       vars:
         compose_stack_name: stirling
+
+- name: Deploy gatus
+  hosts: apps
+  vars:
+    gatus_endpoints:
+      - { name: authentik, url: "https://auth.shomuz.com/-/health/live/" }
+      - { name: forgejo, url: "https://git.shomuz.com/api/healthz" }
+      - { name: stirling, url: "https://pdf.shomuz.com/" }
+      - { name: rustfs, url: "https://s3.shomuz.com/" }
+  roles:
+    - role: compose_stack
+      vars:
+        compose_stack_name: gatus
+        compose_stack_templates:
+          - src: config.yaml.j2
+            dest: config/config.yaml

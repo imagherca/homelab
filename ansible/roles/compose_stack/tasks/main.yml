@@ -14,6 +14,21 @@
     mode: "0644"
   notify: Apply stack
 
+- name: Create template target dirs
+  ansible.builtin.file:
+    path: "{{ compose_stack_dir }}/{{ item.dest | dirname }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ compose_stack_templates }}"
+
+- name: Render config templates
+  ansible.builtin.template:
+    src: "{{ compose_stack_src }}/{{ item.src }}"
+    dest: "{{ compose_stack_dir }}/{{ item.dest }}"
+    mode: "0644"
+  loop: "{{ compose_stack_templates }}"
+  notify: Restart stack
+
 - name: Check for an encrypted env file
   ansible.builtin.stat:
     path: "{{ compose_stack_env_file }}"
