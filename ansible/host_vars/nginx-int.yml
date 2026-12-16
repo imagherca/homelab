@@ -5,3 +5,4 @@ nginx_sites_enabled:
   - s3-api.shomuz.com
   - pdf.shomuz.com
   - status.shomuz.com
+  - vault.shomuz.com
