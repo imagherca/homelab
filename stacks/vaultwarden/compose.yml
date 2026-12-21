@@ -1,0 +1,13 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.36.0
+    container_name: vaultwarden
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    environment:
+      DOMAIN: "https://vault.shomuz.com"
+      # override only for the one-off import test, Ansible puts it back
+      SIGNUPS_ALLOWED: "${VW_SIGNUPS_ALLOWED:-false}"
+    volumes:
+      - ./data:/data

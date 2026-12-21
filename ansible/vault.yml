@@ -1,0 +1,6 @@
+- name: Deploy vaultwarden
+  hosts: vault
+  roles:
+    - role: compose_stack
+      vars:
+        compose_stack_name: vaultwarden
