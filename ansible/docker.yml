@@ -1,0 +1,4 @@
+- name: Install Docker Engine
+  hosts: vault
+  roles:
+    - docker_engine
