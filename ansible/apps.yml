@@ -13,6 +13,7 @@
       - { name: forgejo, url: "https://git.shomuz.com/api/healthz" }
       - { name: stirling, url: "https://pdf.shomuz.com/" }
       - { name: rustfs, url: "https://s3.shomuz.com/" }
+      - { name: vaultwarden, url: "https://vault.shomuz.com/alive" }
   roles:
     - role: compose_stack
       vars:
