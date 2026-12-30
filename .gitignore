@@ -12,3 +12,4 @@ keys.txt
 crash.log
 *.bak
 *.tfplan
+.ansible/
