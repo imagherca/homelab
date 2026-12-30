@@ -4,3 +4,5 @@
     - role: compose_stack
       vars:
         compose_stack_name: vaultwarden
+    - role: vaultwarden_backup
+      become: true

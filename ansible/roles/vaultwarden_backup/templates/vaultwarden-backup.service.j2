@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up Vaultwarden to the NAS
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor={{ vaultwarden_backup_mount }}
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vaultwarden-backup
+TimeoutStartSec=15min

@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+src="{{ vaultwarden_backup_data }}"
+dest="{{ vaultwarden_backup_mount }}"
+keep="{{ vaultwarden_backup_keep }}"
+
+# written with big help from AI
+
+# never write into the empty local folder
+mountpoint -q "$dest" || { echo "$dest is not mounted" >&2; exit 1; }
+
+work="$(mktemp -d -p /var/tmp)"
+trap 'rm -rf "$work"' EXIT
+mkdir "$work/data"
+
+# a plain copy of a live SQLite file can be corrupt, .backup is safe
+sqlite3 "$src/db.sqlite3" ".backup '$work/data/db.sqlite3'"
+check="$(sqlite3 "$work/data/db.sqlite3" 'PRAGMA integrity_check;')"
+[ "$check" = "ok" ] || { echo "integrity check failed: $check" >&2; exit 1; }
+
+tar -C "$src" --exclude='./db.sqlite3*' --exclude='./icon_cache' --exclude='./tmp' -cf - . \
+  | tar -C "$work/data" -xf -
+
+file="$dest/vaultwarden-$(date +%Y%m%d-%H%M%S).tgz"
+tar -C "$work" -czf "$file.partial" data
+tar -tzf "$file.partial" > /dev/null
+mv "$file.partial" "$file"
+
+find "$dest" -maxdepth 1 -name 'vaultwarden-*.tgz' | sort -r | tail -n +"$((keep + 1))" | xargs -r rm --
+echo "saved $file"

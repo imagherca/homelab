@@ -1,0 +1,6 @@
+---
+vaultwarden_backup_data: /opt/vaultwarden/data
+vaultwarden_backup_share: 192.168.20.100:/mnt/user/bkp-vault
+vaultwarden_backup_mount: /mnt/backup
+vaultwarden_backup_keep: 30
+vaultwarden_backup_time: "03:30"
