@@ -6,3 +6,4 @@ nginx_sites_enabled:
   - pdf.shomuz.com
   - status.shomuz.com
   - vault.shomuz.com
+  - paperless.shomuz.com

@@ -21,3 +21,10 @@
         compose_stack_templates:
           - src: config.yaml.j2
             dest: config/config.yaml
+
+- name: Deploy paperless
+  hosts: apps
+  roles:
+    - role: compose_stack
+      vars:
+        compose_stack_name: paperless
